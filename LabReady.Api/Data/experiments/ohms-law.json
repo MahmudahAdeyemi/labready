@@ -1,0 +1,76 @@
+{
+  "id": "ohms-law",
+  "title": "Verification of Ohm's Law",
+  "course": "Physics Practical",
+  "aim": "To show that the current through a resistor is directly proportional to the voltage across it, and to find the value of the resistor.",
+  "equipment": [
+    "DC power supply (0–6 V, variable)",
+    "Resistor (unknown value)",
+    "Ammeter (0–1 A)",
+    "Voltmeter (0–10 V)",
+    "Connecting wires and a switch"
+  ],
+  "safety": [
+    "Switch off the power supply before changing any connection.",
+    "Start from the lowest voltage and increase slowly.",
+    "Never connect an ammeter directly across the supply; it can be damaged.",
+    "Report hot resistors or burning smells to the technician immediately."
+  ],
+  "setup": {
+    "instructions": "Place each meter where it belongs. Tap a meter, then tap a position on the circuit.",
+    "meters": [
+      { "id": "ammeter", "symbol": "A", "name": "Ammeter" },
+      { "id": "voltmeter", "symbol": "V", "name": "Voltmeter" }
+    ],
+    "slots": [
+      { "id": "series", "label": "In line with the resistor" },
+      { "id": "parallel", "label": "Across the resistor" }
+    ],
+    "correct": { "series": "ammeter", "parallel": "voltmeter" },
+    "mistakes": {
+      "ammeter@parallel": "An ammeter has almost zero resistance. Placed across the resistor, it creates a short circuit: a very large current flows through it and it can be damaged. An ammeter must be in series, so the same current that flows through the resistor flows through the meter.",
+      "voltmeter@series": "A voltmeter has a very high resistance. Placed in series, it blocks almost all the current, so the ammeter reads close to zero. A voltmeter must be connected in parallel, across the resistor, to measure the voltage between its two ends.",
+      "incomplete": "Both meters need a position before you check the circuit."
+    }
+  },
+  "readings": {
+    "resistance": 10,
+    "minVoltage": 0.5,
+    "maxVoltage": 6,
+    "step": 0.5,
+    "minReadings": 5,
+    "noisePercent": 2,
+    "tolerancePercent": 5,
+    "hint": "Resistance is the gradient of the V–I graph: R = ΔV / ΔI. Pick two points far apart on your line of best fit."
+  },
+  "quiz": {
+    "passPercent": 75,
+    "questions": [
+      {
+        "question": "How must an ammeter be connected in a circuit?",
+        "options": ["In parallel with the resistor", "In series with the resistor", "Directly across the power supply", "It does not matter"],
+        "answer": 1,
+        "explanation": "An ammeter measures the current flowing through a component, so the current must pass through it: it goes in series."
+      },
+      {
+        "question": "If the voltage across a 10 Ω resistor doubles from 2 V to 4 V, what happens to the current?",
+        "options": ["It halves", "It stays the same", "It doubles", "It becomes four times larger"],
+        "answer": 2,
+        "explanation": "Ohm's law: I = V / R. With R fixed, doubling V doubles I, from 0.2 A to 0.4 A."
+      },
+      {
+        "question": "What does the gradient of a graph of V (y-axis) against I (x-axis) give you?",
+        "options": ["The power", "The resistance", "The current", "The charge"],
+        "answer": 1,
+        "explanation": "Since V = IR, a graph of V against I is a straight line through the origin with gradient R."
+      },
+      {
+        "question": "What should you do before changing a connection in the circuit?",
+        "options": ["Increase the voltage", "Remove the voltmeter", "Switch off the power supply", "Nothing, it is safe"],
+        "answer": 2,
+        "explanation": "Always switch off the supply before changing connections to avoid sparks, shocks and damaged meters."
+      }
+    ]
+  },
+  "tutorContext": "The student is preparing for a first-year Ohm's law practical at a Nigerian university. The circuit is a variable DC supply, a 10 ohm resistor, an ammeter in series and a voltmeter in parallel with the resistor. They record voltage and current, plot a graph and find the resistance from the gradient."
+}
