@@ -10,5 +10,8 @@
   <ItemGroup>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.0" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Update="Data\**\*.json" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 
 </Project>
