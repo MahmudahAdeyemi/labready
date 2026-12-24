@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 namespace LabReady.Api.Experiments;
 
 public record ExperimentSummary(string Id, string Title, string Course);
+public record ExperimentDetails(string Id, string Title, string Aim, string TutorContext);
 
 public class ExperimentStore(IWebHostEnvironment env)
 {
@@ -33,4 +34,21 @@ public class ExperimentStore(IWebHostEnvironment env)
         var path = Path.Combine(_folder, id + ".json");
         return File.Exists(path) ? File.ReadAllText(path) : null;
     }
+    // Title, aim and AI context for one experiment, or null if it doesn't exist.
+    public ExperimentDetails? GetDetails(string id)
+    {
+        var json = GetJson(id);
+        if (json is null) return null;
+
+        using var doc = JsonDocument.Parse(json);
+        var root = doc.RootElement;
+        return new ExperimentDetails(
+            id,
+            ReadString(root, "title"),
+            ReadString(root, "aim"),
+            ReadString(root, "tutorContext"));
+    }
+
+    private static string ReadString(JsonElement root, string name) =>
+        root.TryGetProperty(name, out var value) ? value.GetString() ?? "" : "";
 }
