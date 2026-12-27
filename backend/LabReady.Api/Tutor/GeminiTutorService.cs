@@ -17,7 +17,7 @@ public class GeminiTutorService(GeminiClient gemini) : ITutorService
                       The student is at the "{request.Step}" step and made this mistake: {request.Issue}
                       Details from the app: {studentInput}
 
-                      In at most 4 short sentences, explain what went wrong and why, using simple words.
+                      In at most 3 short sentences and under 60 words, explain what went wrong and why, using simple words.
                       Then give one hint for fixing it. Do not give the final numerical answer.
                       Use plain text only, with no Markdown, asterisks or bullet points.
                       Do not greet the student; start directly with the explanation.
