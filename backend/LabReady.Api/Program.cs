@@ -10,6 +10,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<ReportFeedbackService>();
 builder.Services.AddScoped<ReportFeedbackService>();
+builder.Services.AddSingleton<ReadingsChecker>();
 
 builder.Services.AddSingleton<ExperimentStore>();
 builder.Services.AddHttpClient<GeminiClient>(client =>

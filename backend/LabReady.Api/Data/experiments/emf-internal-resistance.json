@@ -1,0 +1,94 @@
+{
+  "id": "emf-internal-resistance",
+  "title": "EMF and Internal Resistance of a Cell",
+  "course": "Physics Practical",
+  "aim": "To find the electromotive force (EMF) and the internal resistance of a cell by measuring its terminal voltage at different currents.",
+  "equipment": [
+    "Dry cell (about 1.5 V)",
+    "Rheostat (variable resistor, 0–10 Ω)",
+    "Ammeter (0–1 A)",
+    "Voltmeter (0–3 V)",
+    "Connecting wires and a switch"
+  ],
+  "safety": [
+    "Start with the rheostat at its highest resistance, so the current starts small.",
+    "Close the switch only while taking a reading; the cell heats up and runs down if current flows for long.",
+    "Never connect an ammeter directly across the cell; it short-circuits the cell and can damage the meter.",
+    "Report a hot cell or a burning smell to the technician immediately."
+  ],
+  "setup": {
+    "instructions": "Place each meter where it belongs. Tap a meter, then tap a position on the circuit.",
+    "circuit": {
+      "viewBox": "0 0 320 190",
+      "wires": [
+        "M40 50H135",
+        "M185 50H280V160H184",
+        "M136 160H40V50",
+        "M100 160V105H136",
+        "M184 105H220V160"
+      ],
+      "components": [
+        { "type": "rheostat", "x": 160, "y": 50, "label": "Rheostat" },
+        { "type": "cell", "x": 160, "y": 160, "label": "Cell" }
+      ]
+    },
+    "meters": [
+      { "id": "ammeter", "symbol": "A", "name": "Ammeter" },
+      { "id": "voltmeter", "symbol": "V", "name": "Voltmeter" }
+    ],
+    "slots": [
+      { "id": "series", "label": "In the main circuit", "x": 40, "y": 105 },
+      { "id": "parallel", "label": "Across the cell", "x": 160, "y": 105 }
+    ],
+    "correct": { "series": "ammeter", "parallel": "voltmeter" },
+    "mistakes": {
+      "ammeter@parallel": "An ammeter has almost zero resistance. Placed across the cell, it short-circuits the cell: a very large current flows, the cell heats up and runs down quickly, and the meter can be damaged. The ammeter must be in series, in the main circuit.",
+      "voltmeter@series": "A voltmeter has a very high resistance. Placed in series, it blocks almost all the current, so the ammeter reads close to zero and the cell is never tested under load. The voltmeter must go across the cell to measure its terminal voltage.",
+      "incomplete": "Both meters need a position before you check the circuit."
+    }
+  },
+  "readings": {
+    "model": "emf",
+    "control": { "name": "External resistance", "unit": "Ω", "min": 1, "max": 10, "step": 1 },
+    "params": { "emf": 1.5, "internalResistance": 0.5 },
+    "graph": { "x": "current", "y": "voltage" },
+    "answers": [
+      { "id": "E", "label": "EMF E", "unit": "V", "from": "intercept" },
+      { "id": "r", "label": "Internal resistance r", "unit": "Ω", "from": "-gradient" }
+    ],
+    "minReadings": 5,
+    "noisePercent": 1,
+    "tolerancePercent": 5,
+    "hint": "Plot terminal voltage V against current I. The line meets the V-axis at the EMF E, and its gradient is −r."
+  },
+  "quiz": {
+    "passPercent": 75,
+    "questions": [
+      {
+        "question": "What is the EMF of a cell?",
+        "options": ["The voltage across the cell when no current flows", "The current the cell can supply", "The resistance inside the cell", "The voltage across the rheostat"],
+        "answer": 0,
+        "explanation": "The EMF is the cell's full voltage, measured when no current flows, so no voltage is lost inside the cell."
+      },
+      {
+        "question": "Why does the terminal voltage fall as the current increases?",
+        "options": ["The rheostat gets hotter", "Some voltage is lost across the cell's internal resistance", "The voltmeter draws more current", "The EMF falls"],
+        "answer": 1,
+        "explanation": "V = E − Ir. The larger the current, the more voltage (Ir) is lost inside the cell, so less reaches the terminals."
+      },
+      {
+        "question": "On a graph of V against I, what does the intercept on the V-axis give?",
+        "options": ["The internal resistance", "The external resistance", "The EMF", "The maximum current"],
+        "answer": 2,
+        "explanation": "At I = 0, V = E − I·r = E, so the line meets the V-axis at the EMF."
+      },
+      {
+        "question": "Why should you start with the rheostat at its highest resistance?",
+        "options": ["To make the voltmeter read zero", "So the current starts small and the cell is not overloaded", "To increase the EMF", "It does not matter"],
+        "answer": 1,
+        "explanation": "A high external resistance keeps the current small at first, protecting the cell and the meters."
+      }
+    ]
+  },
+  "tutorContext": "The student is preparing for a first-year practical on the EMF and internal resistance of a cell at a Nigerian university. The circuit is a dry cell of about 1.5 V with internal resistance, a rheostat, an ammeter in series and a voltmeter across the cell. They vary the rheostat, record terminal voltage and current, plot V against I, and find the EMF from the intercept and the internal resistance from the gradient."
+}

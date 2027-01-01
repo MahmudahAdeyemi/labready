@@ -48,6 +48,19 @@ public class ExperimentStore(IWebHostEnvironment env)
             ReadString(root, "aim"),
             ReadString(root, "tutorContext"));
     }
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
+    // The "readings" settings of one experiment, or null if it doesn't exist.
+    public ReadingsConfig? GetReadingsConfig(string id)
+    {
+        var json = GetJson(id);
+        if (json is null) return null;
+
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.TryGetProperty("readings", out var readings)
+            ? readings.Deserialize<ReadingsConfig>(JsonOptions)
+            : null;
+    }
 
     private static string ReadString(JsonElement root, string name) =>
         root.TryGetProperty(name, out var value) ? value.GetString() ?? "" : "";
