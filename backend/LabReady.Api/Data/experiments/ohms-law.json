@@ -18,13 +18,27 @@
   ],
   "setup": {
     "instructions": "Place each meter where it belongs. Tap a meter, then tap a position on the circuit.",
+    "circuit": {
+      "viewBox": "0 0 320 190",
+      "wires": [
+        "M40 50H135",
+        "M185 50H280V160H184",
+        "M136 160H40V50",
+        "M100 50V105H136",
+        "M184 105H220V50"
+      ],
+      "components": [
+        { "type": "resistor", "x": 160, "y": 50, "label": "Resistor" },
+        { "type": "cell", "x": 160, "y": 160, "label": "DC supply" }
+      ]
+    },
     "meters": [
       { "id": "ammeter", "symbol": "A", "name": "Ammeter" },
       { "id": "voltmeter", "symbol": "V", "name": "Voltmeter" }
     ],
     "slots": [
-      { "id": "series", "label": "In line with the resistor" },
-      { "id": "parallel", "label": "Across the resistor" }
+      { "id": "series", "label": "In line with the resistor", "x": 40, "y": 105 },
+      { "id": "parallel", "label": "Across the resistor", "x": 160, "y": 105 }
     ],
     "correct": { "series": "ammeter", "parallel": "voltmeter" },
     "mistakes": {
@@ -34,10 +48,13 @@
     }
   },
   "readings": {
-    "resistance": 10,
-    "minVoltage": 0.5,
-    "maxVoltage": 6,
-    "step": 0.5,
+    "model": "ohm",
+    "control": { "name": "Supply voltage", "unit": "V", "min": 0.5, "max": 6, "step": 0.5 },
+    "params": { "resistance": 10 },
+    "graph": { "x": "current", "y": "voltage" },
+    "answers": [
+      { "id": "R", "label": "Resistance R", "unit": "Ω", "from": "gradient" }
+    ],
     "minReadings": 5,
     "noisePercent": 2,
     "tolerancePercent": 5,

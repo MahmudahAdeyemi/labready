@@ -1,0 +1,95 @@
+{
+  "id": "resistors-series",
+  "title": "Resistors in Series",
+  "course": "Physics Practical",
+  "aim": "To find the total resistance of two resistors connected in series, and to show that it equals the sum of the individual resistances.",
+  "equipment": [
+    "DC power supply (0–6 V, variable)",
+    "Two resistors, R₁ = 10 Ω and R₂ = 20 Ω",
+    "Ammeter (0–1 A)",
+    "Voltmeter (0–10 V)",
+    "Connecting wires and a switch"
+  ],
+  "safety": [
+    "Switch off the power supply before changing any connection.",
+    "Start from the lowest voltage and increase slowly.",
+    "Never connect an ammeter directly across the supply; it can be damaged.",
+    "Report hot resistors or burning smells to the technician immediately."
+  ],
+  "setup": {
+    "instructions": "Place each meter where it belongs. Tap a meter, then tap a position on the circuit.",
+    "circuit": {
+      "viewBox": "0 0 360 190",
+      "wires": [
+        "M40 50H105",
+        "M155 50H205",
+        "M255 50H320V160H204",
+        "M156 160H40V50",
+        "M80 50V105H156",
+        "M204 105H280V50"
+      ],
+      "components": [
+        { "type": "resistor", "x": 130, "y": 50, "label": "R₁ = 10 Ω" },
+        { "type": "resistor", "x": 230, "y": 50, "label": "R₂ = 20 Ω" },
+        { "type": "cell", "x": 180, "y": 160, "label": "DC supply" }
+      ]
+    },
+    "meters": [
+      { "id": "ammeter", "symbol": "A", "name": "Ammeter" },
+      { "id": "voltmeter", "symbol": "V", "name": "Voltmeter" }
+    ],
+    "slots": [
+      { "id": "series", "label": "In the main circuit", "x": 40, "y": 105 },
+      { "id": "parallel", "label": "Across both resistors", "x": 180, "y": 105 }
+    ],
+    "correct": { "series": "ammeter", "parallel": "voltmeter" },
+    "mistakes": {
+      "ammeter@parallel": "An ammeter has almost zero resistance. Placed across the two resistors, it creates a short circuit: almost all the current flows through the meter instead of the resistors, which can damage it. The ammeter must be in series so the same current that flows through both resistors flows through it.",
+      "voltmeter@series": "A voltmeter has a very high resistance. Placed in series, it blocks almost all the current, so the ammeter reads close to zero. The voltmeter must go across both resistors to measure the total voltage across the combination.",
+      "incomplete": "Both meters need a position before you check the circuit."
+    }
+  },
+  "readings": {
+    "model": "ohm",
+    "control": { "name": "Supply voltage", "unit": "V", "min": 0.5, "max": 6, "step": 0.5 },
+    "params": { "resistance": 30 },
+    "graph": { "x": "current", "y": "voltage" },
+    "answers": [
+      { "id": "R", "label": "Total resistance R", "unit": "Ω", "from": "gradient" }
+    ],
+    "minReadings": 5,
+    "noisePercent": 2,
+    "tolerancePercent": 5,
+    "hint": "The total resistance is the gradient of your V–I graph. Then compare it with R₁ + R₂."
+  },
+  "quiz": {
+    "passPercent": 75,
+    "questions": [
+      {
+        "question": "What is the total resistance of resistors R₁ and R₂ connected in series?",
+        "options": ["R₁ × R₂", "R₁ + R₂", "R₁ − R₂", "(R₁ × R₂) / (R₁ + R₂)"],
+        "answer": 1,
+        "explanation": "In series the current passes through each resistor in turn, so their resistances add: R = R₁ + R₂."
+      },
+      {
+        "question": "In a series circuit, how does the current through R₁ compare with the current through R₂?",
+        "options": ["It is larger", "It is smaller", "It is the same", "It depends on the voltmeter"],
+        "answer": 2,
+        "explanation": "There is only one path in a series circuit, so the same current flows through every component."
+      },
+      {
+        "question": "With R₁ = 10 Ω and R₂ = 20 Ω in series across 6 V, what current flows?",
+        "options": ["0.2 A", "0.6 A", "0.3 A", "2 A"],
+        "answer": 0,
+        "explanation": "Total resistance is 10 + 20 = 30 Ω, so I = V / R = 6 / 30 = 0.2 A."
+      },
+      {
+        "question": "Where should the voltmeter be connected to measure the voltage across both resistors?",
+        "options": ["In series with them", "Across both resistors together", "Across the ammeter", "It does not matter"],
+        "answer": 1,
+        "explanation": "A voltmeter measures the voltage between two points, so it goes in parallel, across the part of the circuit you are measuring."
+      }
+    ]
+  },
+  "tutorContext": "The student is preparing for a first-year practical on resistors in series at a Nigerian university. The circuit is a variable DC supply, two resistors of 10 ohms and 20 ohms in series, an ammeter in series and a voltmeter across both resistors. They record voltage and current, plot a graph, find the total resistance from the gradient and compare it with R1 + R2."
+}

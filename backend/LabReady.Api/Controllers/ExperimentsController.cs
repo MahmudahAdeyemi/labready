@@ -5,7 +5,7 @@ namespace LabReady.Api.Controllers;
 
 [ApiController]
 [Route("api/experiments")]
-public class ExperimentsController(ExperimentStore store) : ControllerBase
+public class ExperimentsController(ExperimentStore store, ReadingsChecker checker) : ControllerBase
 {
     // GET /api/experiments
     [HttpGet]
@@ -19,5 +19,16 @@ public class ExperimentsController(ExperimentStore store) : ControllerBase
         return json is null
             ? NotFound(new { error = "Experiment not found." })
             : Content(json, "application/json");
+    }
+    // POST /api/experiments/ohms-law/check
+    [HttpPost("{id}/check")]
+    public IActionResult Check(string id, CheckRequest request)
+    {
+        var config = store.GetReadingsConfig(id);
+        if (config is null)
+            return NotFound(new { error = "Experiment not found." });
+
+        var (result, error) = checker.Check(config, request);
+        return error is null ? Ok(result) : BadRequest(new { error });
     }
 }
